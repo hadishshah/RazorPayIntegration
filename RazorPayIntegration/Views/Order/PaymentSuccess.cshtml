@@ -1,0 +1,23 @@
+﻿@model OrderEntity
+<div cite="align-content-center">
+    <div class="text-center text-success">
+        <h3>Payment received successfully</h3>
+    </div>
+    <br />
+    <table class="table table-striped" width="10px">
+        <thead>
+            <tr>
+                <td>
+                    <b> Transaction Number</b>
+                </td>
+                <td>@Html.DisplayText(Model.TransactionId)</td>
+            </tr>
+            <tr>
+                <td>
+                    <b> Order Number</b>
+                </td>
+                <td>@Html.DisplayText(Model.OrderId)</td>
+            </tr>
+        </thead>
+    </table>
+</div>

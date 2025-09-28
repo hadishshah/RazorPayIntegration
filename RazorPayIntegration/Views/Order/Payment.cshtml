@@ -1,0 +1,46 @@
+﻿@model OrderEntity
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+    <title>Razorpay .Net Sample App</title>
+    <form action="Order/Payment" method="post" name="razorpayForm">
+        <input id="razorpay_payment_id" type="hidden" name="razorpay_payment_id" />
+        <input id="razorpay_order_id" type="hidden" name="razorpay_order_id" />
+        <input id="razorpay_signature" type="hidden" name="razorpay_signature" />
+    </form>
+</head>
+
+<body>
+    <button id="rzp-button1">Pay with Razorpay</button>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        var orderId = "@ViewBag.OrderId";
+        var options = {
+            "key": "rzp_test_RMrv0Sek02wxXo", // <-- Add your Razorpay API Key here
+            "name": "@Html.DisplayFor(model=> model.Customername)",
+            "description": "Buy Green Tea",
+            "order_id": orderId,
+            "image": "https://example.com/your_logo",
+            "redirect": true,
+            "prefill": {
+                "name": "@Html.DisplayFor(model => model.Customername)",
+                "email": "@Html.DisplayFor(model => model.Email)",
+                "contact": "@Html.DisplayFor(model => model.Mobile)"
+            },
+            "notes": {
+                "address": "This is for Practise"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        }
+        var rzp = new Razorpay(options);
+        document.getElementById('rzp-button1').onclick = function (e) {
+            rzp.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>

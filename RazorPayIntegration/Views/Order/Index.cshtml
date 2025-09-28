@@ -1,0 +1,29 @@
+﻿@model OrderEntity
+
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Order Payment</h2>
+        <form method="post" asp-action="InitiateOrder">
+            <div class="form-group">
+                <label asp-for="Customername" class="form-control"></label>
+                <input asp-for="Customername" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Mobile" class="form-control"></label>
+                <input asp-for="Mobile" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="form-control"></label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Amount" class="form-control"></label>
+                <input asp-for="Amount" class="form-control" />
+            </div>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Continue To Pay"></input>
+            </div>
+        </form>
+    </div>
+</div>
